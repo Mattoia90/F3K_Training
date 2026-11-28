@@ -1,4 +1,4 @@
-F3KVersion = '3.04.07'
+F3KVersion = '3.04.08'
 --[[
 	F3K Training - 	Mike, ON4MJ
 

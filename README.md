@@ -1,7 +1,7 @@
 # F3K TRAINING
 
 Actual version: 
-#### 3.04.07
+#### 3.04.08
 
 Original project on: https://www.rcgroups.com/forums/showthread.php?2298914-F3K-training-script-for-the-Taranis-Q-and-Horus/page22
 
@@ -9,6 +9,7 @@ Original project on: https://www.rcgroups.com/forums/showthread.php?2298914-F3K-
 1. Open SD card of your openTX Radio
 2. Copy this folder F3K_TRAINING in folder 'SDVolume':\SCRIPTS
 3. Copy the f3k.lua in folder 'SDVolume':\SCRIPTS\TELEMETRY
+4. Optional: copy Tools/taskLogViewer.lua in folder 'SDVolume':\SCRIPTS\TOOLS to see the task log on the radio (see "TASK LOG ON THE RADIO")
 
 ## CUSTOMIZE SWITCH
 This you can manage the prestet swicth to start / stop timer correctly.
@@ -82,6 +83,15 @@ To analyse the logs open the TaskLog page https://rcglideranalytics.com/F3kTrain
 
 The file is written only once per task, so logging doesn't slow down the timers. The TasksLog folder must exist on the SD card (it is included in F3K_TRAINING): Lua scripts can't create folders, so without it nothing is written.
 
+## TASK LOG ON THE RADIO (F3K Log)
+At the field you can see the task log without a computer.
+1. Copy Tools/taskLogViewer.lua to 'SDVolume':\SCRIPTS\TOOLS (it is not a telemetry script). It reads the files with F3K_TRAINING/tasklogview.lua, so the F3K_TRAINING folder on the SD card must be up to date.
+2. Open the radio Tools menu and start **F3K Log**: the log files are listed by date, newest first.
+3. Scroll to a day and press ENTER: every task of that day is shown with its time, name and score out of 1000 (1000 = every target fully reached, same score as the TaskLog page), then one row per flight with its time and the points it adds to the task score (`-` = not counted). STOP and the Training Path task number are shown under the task name. Free Flight and Poker have no score (`--`).
+4. Scroll to move through the tasks, EXIT goes back to the list, EXIT again quits.
+
+**OpenTX:** the radio can't list a folder, so only the files of the last 90 days are found.
+
 ## CONFIGURATION PAGE
 Instead of editing Custom.lua by hand you can use the online configuration page (no installation needed).
 The configuration and task log pages are now hosted on:
@@ -110,6 +120,11 @@ At the field you can change the same seven values directly on the radio, without
 
 The tool edits SCRIPTS\F3K_TRAINING\custom.lua (or WIDGETS\F3K_TRAINING\custom.lua on Horus) in the same way as the Configurator, and keeps the previous file as custom.bak. On Horus widgets the switches set in the widget settings take precedence over custom.lua.
 
+
+### Version 3.04.08
+1. New F3K Log radio tool (Tools/taskLogViewer.lua, copy it to SCRIPTS/TOOLS): the task log files by date, with the score of every task and the points of every flight out of 1000, same scoring as the TaskLog page. See "TASK LOG ON THE RADIO".
+2. New F3K_TRAINING/tasklogview.lua (reading and scoring of the log, loaded by F3K Log only when a file is opened, to fit the radio memory).
+3. Unit tests: task log viewer scoring, parsing and screens.
 
 ### Version 3.04.07
 1. New Training Path (menu entry TP, file trainingpath.lua): 2 to 10 tasks flown like a competition, with prep time, test flight and no fly time before every task. Paths are built on https://rcglideranalytics.com/F3kTraining/TrainingPath and copied to the new TR_PATHS folder, see "TRAINING PATH (TP)".

@@ -28,6 +28,7 @@ dofile("tests/test_tasklog.lua")
 dofile("tests/test_path.lua")
 dofile("tests/test_launch_height.lua")
 dofile("tests/test_config_tool.lua")
+dofile("tests/test_tasklogviewer.lua")
 dofile("tests/test_wbig_views.lua")
 
 print("=======================================")
